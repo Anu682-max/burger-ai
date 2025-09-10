@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger AI - Монгол бургер захиалгын систем</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #ff6b6b, #ffa726);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+        
+        .emoji {
+            font-size: 2em;
+            margin: 0 10px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #ff6b6b;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h3 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .tech-stack {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        
+        .tech-stack h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tech-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .setup-section {
+            background: #f1f3f4;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        
+        .setup-section h2 {
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .setup-steps {
+            counter-reset: step-counter;
+        }
+        
+        .setup-step {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #00b894;
+            counter-increment: step-counter;
+            position: relative;
+        }
+        
+        .setup-step::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 20px;
+            background: #00b894;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .demo-section {
+            background: linear-gradient(135deg, #a8e6cf, #88d8a3);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .demo-accounts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .demo-account {
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+            color: white;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #e84393;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #2d3436;
+            color: white;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><span class="emoji">🍔</span>Burger AI<span class="emoji">🍔</span></h1>
+            <p>Монгол хэл дээрх хамгийн шинэлэг бургер захиалгын вэб програм</p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>🏗️ Өөрийн бургер бүтээх</h3>
+                <p>Олон төрлийн орцуудаас сонгож дуртай бургерээ бүтээнэ үү. Мах, ногоо, соус болон бусад орцуудыг өөрийн хүссэнээр нэмэх, хасах боломжтой.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>⚡ Хурдан захиалга</h3>
+                <p>Хэдхэн товчлуураар хурдан захиалга өгнө үү. Хэрэглэхэд хялбар интерфейс, шуурхай үйлчилгээ.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>👤 Хэрэглэгчийн эрх</h3>
+                <p>Нэвтэрч орж өөрийн захиалгуудыг харж, түүхээ хянах боломжтой. Админ эрхтэй хэрэглэгчид бүх захиалгыг удирдах боломжтой.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>📱 Responsive дизайн</h3>
+                <p>Утас, таблет, компьютер дээр төгс ажиллана. Ямар төхөөрөмж ашиглаж байгаагаас үл хамааран тохиромжтой дизайн.</p>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <h2>🚀 Технологи</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <strong>Frontend</strong><br>
+                    React 18 + TypeScript
+                </div>
+                <div class="tech-item">
+                    <strong>Backend</strong><br>
+                    Firebase (Firestore + Auth)
+                </div>
+                <div class="tech-item">
+                    <strong>Styling</strong><br>
+                    CSS3 with Flexbox & Grid
+                </div>
+                <div class="tech-item">
+                    <strong>Routing</strong><br>
+                    React Router v6
+                </div>
+                <div class="tech-item">
+                    <strong>Icons</strong><br>
+                    Lucide React
+                </div>
+                <div class="tech-item">
+                    <strong>Language</strong><br>
+                    Монгол хэл
+                </div>
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <h2>🛠️ Firebase тохиргооны заавар</h2>
+            <div class="setup-steps">
+                <div class="setup-step">
+                    <h3>Firebase Project үүсгэх</h3>
+                    <p><strong>Firebase Console</strong> дээр нэвтэрж "Add project" товч дээр дарж шинэ төсөл үүсгэнэ үү.</p>
+                    <div class="code-block">
+Project нэр: burger-ai-mn
+Google Analytics: Идэвхжүүлэх (сонголт)</div>
+                </div>
+                
+                <div class="setup-step">
+                    <h3>Authentication тохируулах</h3>
+                    <p>Firebase project дотроос "Authentication" хэсэгт орж Email/Password идэвхжүүлнэ үү.</p>
+                </div>
+                
+                <div class="setup-step">
+                    <h3>Firestore Database үүсгэх</h3>
+                    <p>"Firestore Database" хэсэгт орж "Create database" товч дээр дарна уу. "Start in test mode" сонгоно уу.</p>
+                </div>
+                
+                <div class="setup-step">
+                    <h3>Web App бүртгэх</h3>
+                    <p>Project overview хуудаснаас "&lt;/&gt;" (Web) дээр дарж Firebase config обжект авна уу.</p>
+                    <div class="code-block">
+const firebaseConfig = {
+  apiKey: "your-api-key",
+  authDomain: "your-project.firebaseapp.com",
+  projectId: "your-project-id",
+  storageBucket: "your-project.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "your-app-id"
+};</div>
+                </div>
+                
+                <div class="setup-step">
+                    <h3>Суулгах болон ажиллуулах</h3>
+                    <div class="code-block">
+# Repository татах
+git clone &lt;repository-url&gt;
+cd BURGER-AI
+
+# Dependencies суулгах
+npm install
+
+# Development server эхлүүлэх
+npm start</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>🎯 Demo режимд туршиж үзэх</h2>
+            <p>Дараах эмэйл хаягуудыг ашиглаж болно:</p>
+            <div class="demo-accounts">
+                <div class="demo-account">
+                    <strong>👑 Админ</strong><br>
+                    admin@burger.mn / 123456
+                </div>
+                <div class="demo-account">
+                    <strong>👤 Хэрэглэгч</strong><br>
+                    user@burger.mn / 123456
+                </div>
+                <div class="demo-account">
+                    <strong>🎮 Demo</strong><br>
+                    demo@burger.mn / 123456
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>🚀 Эхлээд үзээрэй!</h2>
+            <p>Монголын хамгийн амттай бургерийг цахимаар захиална уу!</p>
+            <a href="http://localhost:3000" class="cta-button">Demo үзэх</a>
+            <a href="https://github.com/your-repo/burger-ai" class="cta-button">GitHub</a>
+        </div>
+
+        <div class="footer">
+            <p><strong>Burger AI</strong> - Made with ❤️ in Mongolia 🇲🇳</p>
+            <p>MIT License | React + Firebase + TypeScript</p>
+        </div>
+    </div>
+
+    <script>
+        // Simple scroll animations
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const cardVisible = 150;
+                
+                if (cardTop < window.innerHeight - cardVisible) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(50px)';
+                }
+            });
+        });
+
+        // Initialize card animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+        });
+    </script>
+</body>
+</html>
